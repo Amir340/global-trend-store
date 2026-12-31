@@ -1,1 +1,139 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Global Trend Store | Shop Worldwide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f7f8fa;color:#172033}
+header{background:#101827;color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;color:#65e6c1}
+nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
+.cart{background:#65e6c1;color:#10231f;border:0;padding:11px 17px;border-radius:8px;font-weight:bold;cursor:pointer}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#101827,#233d55);color:white}
+.hero h1{font-size:clamp(34px,6vw,58px);max-width:650px;line-height:1.12}
+.hero p{margin:18px 0;color:#d4e0e9;font-size:16px;line-height:1.6}
+.shopbtn{background:#65e6c1;border:0;padding:14px 23px;border-radius:8px;font-weight:bold;cursor:pointer}
+section{padding:38px 6%}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:22px}
+.sectionhead h2{font-size:25px}
+input,select{padding:12px;border:1px solid #dce1e8;border-radius:8px;background:white}
+.filters{display:flex;gap:10px;flex-wrap:wrap}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px}
+.product{background:white;border-radius:13px;overflow:hidden;border:1px solid #e8ebef;box-shadow:0 5px 18px #1720330b}
+.product img{width:100%;height:190px;object-fit:cover;background:#edf0f3}
+.info{padding:16px}
+.info h3{font-size:16px;margin-bottom:9px}
+.price{font-weight:bold;font-size:19px;color:#087e68;margin:12px 0}
+.add{width:100%;padding:11px;border:0;background:#142b3c;color:white;border-radius:7px;cursor:pointer}
+.add:hover{background:#087e68}
+.note{text-align:center;color:#718096;font-size:13px;margin-top:25px}
+footer{background:#101827;color:#d4e0e9;padding:30px 6%;line-height:1.8}
+#cartPanel{display:none;position:fixed;right:15px;top:80px;width:min(350px,92vw);background:white;z-index:5;padding:20px;border-radius:12px;box-shadow:0 8px 35px #0003}
+#cartPanel h2{margin-bottom:15px}
+.cartrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee}
+.close{float:right;border:0;background:none;font-size:22px;cursor:pointer}
+.checkout{width:100%;padding:12px;background:#087e68;color:white;border:0;border-radius:8px;margin-top:15px;cursor:pointer}
+@media(max-width:600px){header{padding:15px 4%}nav{width:100%;order:3}nav a{margin-right:12px}.hero{padding:48px 6%}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">GLOBAL TREND</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Shop</a>
+<a href="#about">About</a>
+</nav>
+<button class="cart" onclick="toggleCart()">Cart (<span id="count">0</span>)</button>
+</header>
+
+<div id="home" class="hero">
+<h1>Discover What's Trending Worldwide.</h1>
+<p>Explore smart finds, everyday essentials and exciting products from around the world.</p>
+<button class="shopbtn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore Products</button>
+</div>
+
+<section id="products">
+<div class="sectionhead">
+<h2>Featured Products</h2>
+<div class="filters">
+<input id="search" placeholder="Search products..." oninput="render()">
+<select id="category" onchange="render()">
+<option value="All">All Categories</option>
+<option value="Tech">Technology</option>
+<option value="Home">Home & Living</option>
+<option value="Lifestyle">Lifestyle</option>
+</select>
+</div>
+</div>
+<div class="products" id="productList"></div>
+<p class="note">Product images and prices shown are demonstration content.</p>
+</section>
+
+<div id="cartPanel">
+<button class="close" onclick="toggleCart()">×</button>
+<h2>Your Shopping Cart</h2>
+<div id="cartItems"></div>
+<p style="margin-top:15px"><b>Total: $<span id="total">0.00</span></b></p>
+<button class="checkout" onclick="checkout()">Continue to Checkout</button>
+</div>
+
+<section id="about">
+<h2>Shop with Global Trend Store</h2>
+<p style="margin-top:12px;line-height:1.7;color:#526174">Our goal is to make discovering interesting products simple. We are building a worldwide shopping experience with convenient browsing and clear product information.</p>
+</section>
+
+<footer>
+<b>GLOBAL TREND STORE</b><br>
+Discover more. Shop smarter.<br>
+<p>Contact: support@globaltrendstore.com</p>
+<small>© 2026 Global Trend Store. All rights reserved.</small>
+</footer>
+
+<script>
+const products=[
+{id:1,name:"Wireless Bluetooth Headphones",category:"Tech",price:29.99,image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"},
+{id:2,name:"Smart LED Desk Lamp",category:"Home",price:24.50,image:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"},
+{id:3,name:"Modern Travel Backpack",category:"Lifestyle",price:39.99,image:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600"},
+{id:4,name:"Minimalist Smart Watch",category:"Tech",price:49.99,image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"},
+{id:5,name:"Ceramic Home Decor",category:"Home",price:18.99,image:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=600"},
+{id:6,name:"Everyday Sunglasses",category:"Lifestyle",price:15.99,image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600"}
+];
+let cart=[];
+function render(){
+const q=document.getElementById("search").value.toLowerCase();
+const c=document.getElementById("category").value;
+const list=products.filter(p=>(c==="All"||p.category===c)&&p.name.toLowerCase().includes(q));
+document.getElementById("productList").innerHTML=list.map(p=>`
+<div class="product">
+<img src="${p.image}" alt="${p.name}">
+<div class="info"><h3>${p.name}</h3>
+<div>${p.category}</div>
+<div class="price">$${p.price.toFixed(2)}</div>
+<button class="add" onclick="addToCart(${p.id})">Add to Cart</button>
+</div></div>`).join("");
+}
+function addToCart(id){cart.push(products.find(p=>p.id===id));updateCart()}
+function updateCart(){
+document.getElementById("count").textContent=cart.length;
+document.getElementById("cartItems").innerHTML=cart.length?cart.map((p,i)=>`
+<div class="cartrow"><span>${p.name}</span><span>$${p.price.toFixed(2)} <button onclick="removeItem(${i})">×</button></span></div>`).join(""):"Your cart is empty.";
+document.getElementById("total").textContent=cart.reduce((s,p)=>s+p.price,0).toFixed(2);
+}
+function removeItem(i){cart.splice(i,1);updateCart()}
+function toggleCart(){
+const p=document.getElementById("cartPanel");
+p.style.display=p.style.display==="block"?"none":"block";
+}
+function checkout(){
+alert("Online checkout is not connected yet. Payment setup will be added in the next stage.");
+}
+render();
+</script>
+</body>
+</html>
