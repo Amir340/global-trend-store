@@ -1,0 +1,13 @@
+{
+  "name": "global-trend-store",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Static storefront demo",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.4"
+  }
+}
